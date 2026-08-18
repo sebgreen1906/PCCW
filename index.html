@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poets Corner Car Wash — Book a Wash, Detail, Bin or Patio Clean</title>
+  <meta name="description" content="Poets Corner Car Wash — drive-thru car washing, detailing, bin cleaning and patio cleaning in London. Book your slot online." />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png" />
+  <link rel="manifest" href="assets/favicon/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo">Poets Corner <span>Car Wash</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav">
+        <a href="#services">Services</a>
+        <a href="#booking">Book Now</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="hero-promo">Text <strong>PCCW20</strong> to <a href="https://wa.me/447547450442">+44 7547 450442</a> for 20% off</p>
+        <h1>Poets Corner Car Wash</h1>
+        <p class="hero-location">Greens @ 25 Cowper Road, London</p>
+        <p class="hero-tagline">Drive-thru Car Wash, Bin &amp; Patio Cleaning Services</p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-primary">Book a Slot</a>
+          <a href="https://wa.me/447547450442" class="btn btn-whatsapp">WhatsApp Us</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="services">
+      <div class="container">
+        <h2>Services &amp; Pricing</h2>
+        <div id="pricing-grid" class="pricing-grid" aria-live="polite">
+          <p class="loading-text">Loading services…</p>
+        </div>
+        <p class="services-note">*£5 surcharge applies to large vehicles.</p>
+      </div>
+    </section>
+
+    <section id="booking" class="booking">
+      <div class="container">
+        <h2>Book Your Slot</h2>
+        <p>Select a service, then choose a time that works for you. No payment needed to book — we settle up on the day.</p>
+        <label for="serviceSelect" class="service-select-label">Service</label>
+        <select id="serviceSelect" class="service-select"></select>
+        <div id="calendly-embed" class="calendly-embed"></div>
+      </div>
+    </section>
+
+    <section id="reviews" class="reviews">
+      <div class="container">
+        <h2>What Customers Say</h2>
+        <div id="reviews-widget" class="reviews-widget"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <h3>Poets Corner Car Wash</h3>
+        <p>Greens @ 25 Cowper Road, London</p>
+      </div>
+      <div class="footer-contact">
+        <a href="mailto:support@mental-desk.com">support@mental-desk.com</a>
+        <a href="https://wa.me/447547450442">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/pricing.js" defer></script>
+  <script src="js/booking.js" defer></script>
+  <script src="js/reviews.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <script src="js/main.js" defer></scr

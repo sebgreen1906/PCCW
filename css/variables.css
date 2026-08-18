@@ -1,0 +1,21 @@
+:root {
+  --color-navy: #1b1464;
+  --color-navy-dark: #100d3f;
+  --color-yellow: #ffde17;
+  --color-white: #ffffff;
+  --color-red: #e2231a;
+  --color-black: #0a0a0a;
+
+  --font-heading: Impact, 'Arial Narrow Bold', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  --radius-md: 8px;
+  --radius-lg: 16px;
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+
+  --max-width: 1100px;
+}

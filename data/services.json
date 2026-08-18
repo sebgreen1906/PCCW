@@ -1,0 +1,40 @@
+[
+  {
+    "id": "splash-shine",
+    "name": "Splash and Shine",
+    "price": 25,
+    "unit": "",
+    "priceSuffix": "*",
+    "description": "Standard inside and out wash.",
+    "calendlySlug": "splash-shine",
+    "calendlyUrl": "https://calendly.com/sebgreen1906/splash-and-shine"
+  },
+  {
+    "id": "premium-detail",
+    "name": "Premium Detail",
+    "price": 50,
+    "unit": "",
+    "priceSuffix": "*",
+    "description": "Double wax coating for lasting shine, plus interior detail.",
+    "calendlySlug": "premium-detail",
+    "calendlyUrl": "https://calendly.com/sebgreen1906/30min"
+  },
+  {
+    "id": "bin-cleaning",
+    "name": "Bin Cleaning",
+    "price": 10,
+    "unit": "per bin",
+    "description": "Inside and out. No rubbish removal required.",
+    "calendlySlug": "bin-cleaning",
+    "calendlyUrl": "https://calendly.com/sebgreen1906/bin-clean"
+  },
+  {
+    "id": "patio-cleaning",
+    "name": "Patio Cleaning",
+    "price": 15,
+    "unit": "per hour",
+    "description": "Patio jet washing.",
+    "calendlySlug": "patio-cleaning",
+    "calendlyUrl": "https://calendly.com/sebgreen1906/patio-clean"
+  }
+]
