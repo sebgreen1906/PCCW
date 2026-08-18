@@ -1,5 +1,4 @@
-// Set this once the Facebook Page is live, e.g. 'https://www.facebook.com/PoetsCornerCarWash'
-const FACEBOOK_PAGE_URL = '';
+const FACEBOOK_PAGE_URL = 'https://www.facebook.com/profile.php?id=61593110386359';
 
 function initReviews() {
   const container = document.getElementById('reviews-widget');
