@@ -13,8 +13,8 @@ function renderServiceCard(service) {
   return `
     <article class="pricing-card">
       <h3>${service.name}</h3>
-      <p class="price">£${service.price}${service.priceSuffix || ''}${service.unit ? ' ' + service.unit : ''}</p>
-      <p class="description">${service.description}</p>
+      <p class="price">£${service.price}${service.priceSuffix || ''}${service.unit ? ' ' + service.unit : ''}${service.unitSuffix || ''}</p>
+      <p class="description">${service.description}${service.descriptionSuffix || ''}</p>
     </article>
   `;
 }

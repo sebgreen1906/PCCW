@@ -33,6 +33,7 @@
     "name": "Patio Cleaning",
     "price": 15,
     "unit": "per hour",
+    "unitSuffix":"**",
     "description": "Patio jet washing.",
     "checkbox": true,
     "atCustomerAddress": true

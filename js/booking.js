@@ -30,7 +30,7 @@ async function initBooking() {
 }
 
 function renderServiceRow(service) {
-  const price = `£${service.price}${service.unit ? ' ' + service.unit : ''}`;
+  const price = `£${service.price}${service.unit ? ' ' + service.unit : ''}${service.unitSuffix || ''}`;
   // The asterisk points to the large vehicle surcharge note under the price cards.
   const field = service.checkbox
     ? `<label class="booking-check">Add <input type="checkbox" id="qty-${service.id}"></label>`
