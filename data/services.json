@@ -6,8 +6,8 @@
     "unit": "",
     "priceSuffix": "*",
     "description": "Standard inside and out wash.",
-    "calendlySlug": "splash-shine",
-    "calendlyUrl": "https://calendly.com/sebgreen1906/splash-and-shine"
+    "quantityLabel": "Cars",
+    "largeVehicleSurcharge": 5
   },
   {
     "id": "premium-detail",
@@ -16,8 +16,8 @@
     "unit": "",
     "priceSuffix": "*",
     "description": "Double wax coating for lasting shine, plus interior detail.",
-    "calendlySlug": "premium-detail",
-    "calendlyUrl": "https://calendly.com/sebgreen1906/30min"
+    "quantityLabel": "Cars",
+    "largeVehicleSurcharge": 5
   },
   {
     "id": "bin-cleaning",
@@ -25,8 +25,8 @@
     "price": 10,
     "unit": "per bin",
     "description": "Inside and out. No rubbish removal required.",
-    "calendlySlug": "bin-cleaning",
-    "calendlyUrl": "https://calendly.com/sebgreen1906/bin-clean"
+    "quantityLabel": "Bins",
+    "atCustomerAddress": true
   },
   {
     "id": "patio-cleaning",
@@ -34,7 +34,7 @@
     "price": 15,
     "unit": "per hour",
     "description": "Patio jet washing.",
-    "calendlySlug": "patio-cleaning",
-    "calendlyUrl": "https://calendly.com/sebgreen1906/patio-clean"
+    "quantityLabel": "Hours",
+    "atCustomerAddress": true
   }
 ]

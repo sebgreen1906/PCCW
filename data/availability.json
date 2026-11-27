@@ -1,0 +1,9 @@
+{
+  "openDays": [0, 1, 2, 3, 4, 5, 6],
+  "openTime": "09:00",
+  "lastStartTime": "17:00",
+  "slotMinutes": 30,
+  "minimumNoticeHours": 24,
+  "bookAheadDays": 60,
+  "blockedDates": []
+}
