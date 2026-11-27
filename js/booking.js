@@ -31,49 +31,45 @@ async function initBooking() {
 
 function renderServiceRow(service) {
   const price = `£${service.price}${service.unit ? ' ' + service.unit : ''}`;
-  const large = service.largeVehicleSurcharge
-    ? `<label>Of which large (+£${service.largeVehicleSurcharge})
-         <input type="number" id="large-${service.id}" min="0" max="20" value="0" inputmode="numeric">
-       </label>`
-    : '';
+  // The asterisk points to the large vehicle surcharge note under the price cards.
+  const field = service.checkbox
+    ? `<label class="booking-check">Add <input type="checkbox" id="qty-${service.id}"></label>`
+    : `<label>${service.quantityLabel}${service.largeVehicleSurcharge ? '*' : ''}
+         <input type="number" id="qty-${service.id}" min="0" max="20" value="0" inputmode="numeric">
+       </label>`;
   return `
     <div class="booking-service">
       <p><strong>${service.name}</strong> <span>${price}</span></p>
-      <label>${service.quantityLabel}
-        <input type="number" id="qty-${service.id}" min="0" max="20" value="0" inputmode="numeric">
-      </label>
-      ${large}
+      ${field}
     </div>
   `;
 }
 
 function readCount(id) {
   const input = document.getElementById(id);
-  const value = input ? Math.floor(Number(input.value)) : 0;
+  if (input.type === 'checkbox') return input.checked ? 1 : 0;
+  const value = Math.floor(Number(input.value));
   return Math.min(Math.max(value || 0, 0), 20);
 }
 
 function selectedServices() {
   return bookingServices
-    .map((service) => {
-      const quantity = readCount(`qty-${service.id}`);
-      const large = Math.min(readCount(`large-${service.id}`), quantity);
-      const cost = quantity * service.price + large * (service.largeVehicleSurcharge || 0);
-      return { ...service, quantity, large, cost };
-    })
+    .map((service) => ({ ...service, quantity: readCount(`qty-${service.id}`) }))
     .filter((service) => service.quantity > 0);
 }
 
-function updateSummary() {
-  // A customer can't have more large vehicles than cars.
-  bookingServices.filter((s) => s.largeVehicleSurcharge).forEach((s) => {
-    const large = document.getElementById(`large-${s.id}`);
-    if (readCount(large.id) > readCount(`qty-${s.id}`)) large.value = readCount(`qty-${s.id}`);
-  });
+// Checkbox services are charged by time, so their rate is shown instead of being added up.
+function formatTotal(selected) {
+  const counted = selected.filter((s) => !s.checkbox);
+  const total = counted.reduce((sum, s) => sum + s.quantity * s.price, 0);
+  const rates = selected.filter((s) => s.checkbox).map((s) => `${s.name} at £${s.price} ${s.unit}`);
+  if (!rates.length) return `£${total}`;
+  return [...(counted.length ? [`£${total}`] : []), ...rates].join(' + ');
+}
 
+function updateSummary() {
   const selected = selectedServices();
-  const total = selected.reduce((sum, s) => sum + s.cost, 0);
-  document.getElementById('booking-total').textContent = `£${total}`;
+  document.getElementById('booking-total').textContent = formatTotal(selected);
   document.getElementById('address-field').hidden = !selected.some((s) => s.atCustomerAddress);
   document.getElementById('booking-sent').hidden = true;
 }
@@ -143,8 +139,10 @@ function sendBooking(event) {
     'New booking request',
     `Name: ${value('name')}`,
     'Services:',
-    ...selected.map((s) => `- ${s.name}: ${s.quantity} ${s.quantityLabel.toLowerCase().slice(0, s.quantity === 1 ? -1 : undefined)}${s.large ? ` (${s.large} large)` : ''} = £${s.cost}`),
-    `Estimate: £${selected.reduce((sum, s) => sum + s.cost, 0)}`,
+    ...selected.map((s) => s.checkbox
+      ? `- ${s.name}`
+      : `- ${s.name}: ${s.quantity} ${s.quantityLabel.toLowerCase().slice(0, s.quantity === 1 ? -1 : undefined)} = £${s.quantity * s.price}`),
+    `Estimate: ${formatTotal(selected)}`,
     `Preferred: ${formatSlot(value('date'), value('time'))}`,
   ];
   if (value('backup-date')) lines.push(`Backup: ${formatSlot(value('backup-date'), value('backup-time'))}`);

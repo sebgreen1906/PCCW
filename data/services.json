@@ -34,7 +34,7 @@
     "price": 15,
     "unit": "per hour",
     "description": "Patio jet washing.",
-    "quantityLabel": "Hours",
+    "checkbox": true,
     "atCustomerAddress": true
   }
 ]
